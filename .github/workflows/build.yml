@@ -3,11 +3,13 @@ on: [push, workflow_dispatch]
 
 jobs:
   build:
-    runs-on: macos-13
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Setup Theos
         run: |
+          sudo apt-get update
+          sudo apt-get install -y clang make git
           git clone --recursive https://github.com/theos/theos.git $HOME/theos
           echo "THEOS=$HOME/theos" >> $GITHUB_ENV
       - name: Build
@@ -16,4 +18,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: s2esp-deb
-          path: packages/*.deb
+          path: packages/*.deb      
